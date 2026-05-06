@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Viseur d'Arc Poulie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-size: 2em;
+        }
+        
+        .section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 5px;
+        }
+        
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #00d4ff;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 1em;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .results {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            color: #ccc;
+        }
+        
+        .result-value {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .formula-info {
+            background: rgba(255, 165, 0, 0.1);
+            border-left: 4px solid #ffa500;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .formula-info h3 {
+            color: #ffa500;
+            margin-bottom: 10px;
+        }
+        
+        .formula-info code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #00ff88;
+        }
+        
+        .visual-diagram {
+            margin: 20px 0;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .arrow-diagram {
+            font-size: 1.5em;
+            line-height: 2;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Calculateur de Viseur d'Arc Poulie</h1>
+        
+        <div class="formula-info">
+            <h3>📐 Principe de calcul</h3>
+            <p>Le calcul repose sur le principe des triangles semblables :</p>
+            <p><code>Déplacement cible = Déplacement scope × (Distance cible / Distance visette-scop)</code></p>
+            <p>Cela signifie que plus la distance à la cible est grande, plus le déplacement sera amplifié.</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">⚙️ Paramètres de l'arc</h2>
+            <div class="input-group">
+                <div>
+                    <label for="distanceVisetteScope">Distance Visette → Scope (mm)</label>
+                    <input type="number" id="distanceVisetteScope" placeholder="Ex: 500" min="1">
+                </div>
+                <div>
+                    <label for="distanceVisetteCible">Distance Visette → Cible (mm)</label>
+                    <input type="number" id="distanceVisetteCible" placeholder="Ex: 20000 (20m)" min="1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">🔧 Réglage du viseur</h2>
+            <div class="input-group">
+                <div>
+                    <label for="deplacementParTour">Déplacement scope par tour de vis (mm)</label>
+                    <input type="number" id="deplacementParTour" placeholder="Ex: 0.5" step="0.1" min="0.1">
+                </div>
+                <div>
+                    <label for="deplacementParClic">Déplacement scope par clic (mm) - optionnel</label>
+                    <input type="number" id="deplacementParClic" placeholder="Ex: 0.125" step="0.01" min="0.01">
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="calculer()">🧮 Calculer l'impact</button>
+        
+        <div class="visual-diagram">
+            <div class="arrow-diagram">
+                <div>🏹 Visette</div>
+                <div>│</div>
+                <div>├── <span id="displayDistVS">?</span> mm ──▶ 🎯 Scope</div>
+                <div>│</div>
+                <div>└──────── <span id="displayDistVC">?</span> mm ────────▶ 🎯 Cible</div>
+            </div>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <h2 class="section-title">📊 Résultats</h2>
+            
+            <div class="result-item">
+                <span class="result-label">Ratio d'amplification :</span>
+                <span class="result-value" id="ratioAmplification">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">🔄 1 tour de vis =</span>
+                <span class="result-value" id="unTourResultat">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">👆 1 clic =</span>
+                <span class="result-value" id="unClicResultat">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">📏 Pour déplacer de 10 cm :</span>
+                <span class="result-value" id="pourCentMm">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">📏 Pour déplacer de 1 m :</span>
+                <span class="result-value" id="pourMetre">-</span>
+            </div>
+            
+            <div class="formula-info" style="margin-top: 20px;">
+                <h3>💡 Conseils d'utilisation</h3>
+                <ul style="margin-left: 20px; color: #ccc;">
+                    <li>Les résultats sont valables pour les réglages <strong>latéraux</strong> et <strong>verticaux</strong></li>
+                    <li>Plus la distance à la cible est grande, plus l'effet est amplifié</li>
+                    <li>Pour des ajustements fins, privilégiez les clics plutôt que les tours complets</li>
+                    <li>Vérifiez toujours vos réglages sur une cible réelle avant une compétition</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculer() {
+            // Récupération des valeurs
+            const distanceVisetteScope = parseFloat(document.getElementById('distanceVisetteScope').value);
+            const distanceVisetteCible = parseFloat(document.getElementById('distanceVisetteCible').value);
+            const deplacementParTour = parseFloat(document.getElementById('deplacementParTour').value);
+            const deplacementParClic = parseFloat(document.getElementById('deplacementParClic').value);
+            
+            // Validation
+            if (!distanceVisetteScope || !distanceVisetteCible || !deplacementParTour) {
+                alert('⚠️ Veuillez remplir tous les champs obligatoires !');
+                return;
+            }
+            
+            if (distanceVisetteScope <= 0 || distanceVisetteCible <= 0 || deplacementParTour <= 0) {
+                alert('⚠️ Les valeurs doivent être supérieures à 0 !');
+                return;
+            }
+            
+            if (distanceVisetteCible <= distanceVisetteScope) {
+                alert('⚠️ La distance visette-cible doit être supérieure à la distance visette-scope !');
+                return;
+            }
+            
+            // Calcul du ratio d'amplification
+            const ratio = distanceVisetteCible / distanceVisetteScope;
+            
+            // Calcul des déplacements sur cible
+            const unTourSurCible = deplacementParTour * ratio;
+            const unClicSurCible = deplacementParClic ? deplacementParClic * ratio : null;
+            
+            // Calcul pour déplacements spécifiques
+            const toursPour10cm = 100 / unTourSurCible; // 10cm = 100mm
+            const clicsPour10cm = unClicSurCible ? 100 / unClicSurCible : null;
+            
+            const toursPour1m = 1000 / unTourSurCible; // 1m = 1000mm
+            const clicsPour1m = unClicSurCible ? 1000 / unClicSurCible : null;
+            
+            // Affichage des distances
+            document.getElementById('displayDistVS').textContent = distanceVisetteScope.toFixed(0);
+            document.getElementById('displayDistVC').textContent = distanceVisetteCible.toFixed(0);
+            
+            // Affichage des résultats
+            document.getElementById('ratioAmplification').textContent = 
+                `${ratio.toFixed(2)}x (la cible est ${ratio.toFixed(1)} fois plus éloignée)`;
+            
+            document.getElementById('unTourResultat').textContent = 
+                `${unTourSurCible.toFixed(2)} mm sur cible`;
+            
+            if (unClicSurCible) {
+                document.getElementById('unClicResultat').textContent = 
+                    `${unClicSurCible.toFixed(2)} mm sur cible`;
+            } else {
+                document.getElementById('unClicResultat').textContent = 'Non spécifié';
+            }
+            
+            document.getElementById('pourCentMm').textContent = 
+                `${toursPour10cm.toFixed(1)} tours (${clicsPour10cm ? clicsPour10cm.toFixed(0) + ' clics' : ''})`;
+            
+            document.getElementById('pourMetre').textContent = 
+                `${toursPour1m.toFixed(1)} tours (${clicsPour1m ? clicsPour1m.toFixed(0) + ' clics' : ''})`;
+            
+            // Affichage de la section résultats
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll vers les résultats
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Permettre la touche Entrée pour lancer le calcul
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculer();
+            }
+        });
+    </script>
+</body>
+</html>
